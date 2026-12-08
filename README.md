@@ -13,7 +13,7 @@ This is a minimal CMake project that shows how to use [Rerun](https://github.com
 </center>
 
 ## Using `pixi`
-The easiest way to get started is to install [pixi](https://prefix.dev/docs/pixi/overview).
+The easiest way to get started is to install [pixi](https://pixi.sh).
 
 The pixi environment described in `pixi.toml` contains all of the dependencies, including the rerun viewer,
 allowing you to run the example with a single command, while the rerun C++ SDK is downloaded via `FetchContent`
@@ -29,8 +29,8 @@ If you choose not to use pixi, you will need to install a few things yourself be
 The Rerun C++ SDK works by connecting to an awaiting Rerun Viewer over TCP.
 
 If you need to install the viewer, follow the [installation guide](https://www.rerun.io/docs/getting-started/installing-viewer). Two of the more common ways to install the Rerun are:
-* Via cargo: `cargo install rerun-cli@0.14.1`
-* Via pip: `pip install rerun-sdk==0.14.1`
+* Via cargo: `cargo install rerun-cli@0.45.0 --locked`
+* Via pip: `pip install rerun-sdk==0.45.0`
 
 After you have installed it, you should be able to type `rerun` in your terminal to start the viewer.
 
