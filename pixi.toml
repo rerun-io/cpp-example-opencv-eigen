@@ -9,7 +9,7 @@
 # Use `pixi task list` to list the available tasks,
 # and `pixi run TASK` to run it (e.g. `pixi run example`).
 
-[project]
+[workspace]
 name = "rerun_cpp_example_opencv_eigen"
 authors = ["rerun.io <opensource@rerun.io>"]
 channels = ["conda-forge"]
@@ -59,11 +59,11 @@ format = { cmd = "clang-format -i src/*" }
 
 prepare-fetchcontent = "cmake -B $BUILD_FOLDER -S . -DCMAKE_BUILD_TYPE=RelWithDebInfo"
 
-build-fetchcontent = { cmd = "cmake --build $BUILD_FOLDER  --config RelWithDebInfo", depends_on = [
+build-fetchcontent = { cmd = "cmake --build $BUILD_FOLDER  --config RelWithDebInfo", depends-on = [
     "prepare-fetchcontent",
 ] }
 
-example = { cmd = "$EXE_PATH", depends_on = ["build-fetchcontent"] }
+example = { cmd = "$EXE_PATH", depends-on = ["build-fetchcontent"] }
 
 clean = { cmd = "rm -rf $BUILD_FOLDER bin CMakeFiles/" }
 
@@ -77,11 +77,11 @@ clean = { cmd = "rm -rf $BUILD_FOLDER bin CMakeFiles/" }
 
 prepare-findpackage = "cmake -B $BUILD_FOLDER -S . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DRERUN_FIND_PACKAGE:BOOL=ON"
 
-build-findpackage = { cmd = "cmake --build $BUILD_FOLDER  --config RelWithDebInfo", depends_on = [
+build-findpackage = { cmd = "cmake --build $BUILD_FOLDER  --config RelWithDebInfo", depends-on = [
     "prepare-findpackage",
 ] }
 
-example-findpackage = { cmd = "$EXE_PATH", depends_on = ["build-findpackage"] }
+example-findpackage = { cmd = "$EXE_PATH", depends-on = ["build-findpackage"] }
 
 clean = { cmd = "rm -rf $BUILD_FOLDER bin CMakeFiles/" }
 
