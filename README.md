@@ -13,7 +13,7 @@ This is a minimal CMake project that shows how to use [Rerun](https://github.com
 </center>
 
 ## Using `pixi`
-The easiest way to get started is to install [pixi](https://prefix.dev/docs/pixi/overview).
+The easiest way to get started is to install [pixi](https://pixi.sh).
 
 The pixi environment described in `pixi.toml` contains all of the dependencies, including the rerun viewer,
 allowing you to run the example with a single command, while the rerun C++ SDK is downloaded via `FetchContent`
